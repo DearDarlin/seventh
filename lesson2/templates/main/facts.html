@@ -1,0 +1,363 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой первый Django-сайт</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(18, 12, 31, 0.8);
+            backdrop-filter: blur(10px); 
+            border-bottom: 2px solid #00f0ff; 
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+            position: sticky; 
+            top: 0;
+            z-index: 100; 
+        }
+
+        header h1 {
+            font-family: 'Impact', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #00f0ff,
+                0 0 20px #00f0ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #00f0ff;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: monospace; 
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 10px 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            clip-path: polygon(90% 0, 100% 35%, 100% 100%, 10% 100%, 0% 65%, 0 0); 
+            border: 1px solid transparent;
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        nav a:hover {
+            color: #fff;
+            background-color: #ff0055; 
+            box-shadow: 0 0 15px #ff0055;
+            text-shadow: 0 0 5px #fff;
+            transform: scale(1.05);
+        }
+        
+
+        nav a.active {
+            background: rgba(0, 240, 255, 0.2);
+            border: 1px solid #00f0ff;
+            color: #fff;
+        }
+
+
+        .cyber-banner {
+        position: relative; 
+        width: 100%;
+        height: 600px;   
+        overflow: visible;  
+        background-image: url("{% static 'lesson2/image/fon1.jpg' %}");
+        background-size: cover;      
+        background-position: center;
+        border: 3px solid #00f0ff;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+        .banner-image {
+            position: absolute;
+            bottom: 0;         
+            height: 100%;     
+            object-fit: contain;
+            z-index: 1; 
+            right: 0;       
+            pointer-events: none;  
+            filter: drop-shadow(0 0 15px #ff0055);
+        }
+
+        .banner-image1 {
+        position: absolute;
+        bottom: -230px;        
+        height: 105%;     
+        object-fit: contain;
+        z-index: 3; 
+        right: 50%;       
+        transform: translateX(50%); 
+        pointer-events: none;  
+        filter: drop-shadow(0 0 15px #ff0055);
+}
+
+        .banner-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;        
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-left: 10%;
+            box-sizing: border-box;
+        }
+
+        .cyber-title {
+            font-family: 'Impact', sans-serif; 
+            font-size: 140px;
+            color: #fff;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1;
+            
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #d8e731,
+                0 0 20px #3f6e16,
+                0 0 40px #71c832;
+        }
+
+        .cyber-subtitle {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: #00f0ff; 
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+            margin: 15px 0 25px 0;
+            letter-spacing: 3px;
+        }
+
+        .cyber-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            color: #000;
+            background-color: #00f0ff;
+            font-family: 'Impact', sans-serif;
+            text-decoration: none;
+            letter-spacing: 2px;
+            
+            clip-path: polygon(90% 0, 100% 35%, 100% 100%, 10% 100%, 0% 70%, 0 0);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn:hover {
+            background-color: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 15px #ff0055;
+        }
+
+        .facts-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .facts-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .facts-title {
+            font-family: 'Impact', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 10px #d8e731, 0 0 20px #71c832;
+        }
+
+        .facts-subtitle {
+            font-family: monospace;
+            color: #d8e731;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .facts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 5px solid #00f0ff; 
+            border-right: 1px solid rgba(0, 240, 255, 0.1);
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+
+        .fact-card:nth-child(even) {
+            border-left-color: #ff0055;
+        }
+
+        .fact-card:hover {
+            background: rgba(0, 240, 255, 0.04);
+            transform: translateX(10px); 
+            box-shadow: -5px 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .fact-card:nth-child(even):hover {
+            background: rgba(255, 0, 85, 0.04);
+            box-shadow: -5px 0 20px rgba(255, 0, 85, 0.2);
+        }
+
+        .fact-index {
+            font-family: 'Impact', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .fact-card:hover .fact-index {
+            color: #00f0ff;
+        }
+
+        .fact-card:nth-child(even):hover .fact-index {
+            color: #ff0055;
+        }
+
+        .fact-text-block h3 {
+            font-family: monospace;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .fact-text-block p {
+            font-size: 1.05rem;
+            color: #c3c3d6;
+            line-height: 1.6;
+        }
+
+        .fact-deco {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(0, 0, 0, 0.2);
+            color: #bbbbbb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Django Start</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/about/">О нас</a>
+            <a href="/facts/">Факты</a>
+        </nav>
+    </header>
+
+    <main class="facts-container">
+        <div class="facts-header">
+            <h1 class="facts-title">ФАКТЫ</h1>
+            <p class="facts-subtitle">// СЕКРЕТНЫЕ МАТЕРИАЛЫ И ИСТОРИЯ ЖАНРА</p>
+        </div>
+
+        <div class="facts-grid">
+            
+            <div class="fact-card">
+                <div class="fact-index">01</div>
+                <div class="fact-text-block">
+                    <h3>Откуда взялось слово «Киберпанк»?</h3>
+                    <p>
+                        Само слово придумал писатель Брюс Бетке в 1980 году. Он написал рассказ под названием «Киберпанк», соединив два слова: «кибернетика» (наука об управлении и передаче информации) и «панк» (как символ бунта, уличной культуры и независимости).
+                    </p>
+                </div>
+                <div class="fact-deco">SEC_FILE // 88-A</div>
+            </div>
+
+            <div class="fact-card">
+                <div class="fact-index">02</div>
+                <div class="fact-text-block">
+                    <h3>Отец жанра и Бегущий по лезвию</h3>
+                    <p>
+                        Главным романом, заложившим каноны жанра, считается «Нейромант» Уильяма Гибсона (1984 год). Интересно, что когда Гибсон пошел в кино на фильм «Бегущий по лезвию», он вышел в ужасе: визуал фильма Ридли Скотта идеально совпадал с тем, что Гибсон представлял в своей голове при написании книги.
+                    </p>
+                </div>
+                <div class="fact-deco">SEC_FILE // 92-B</div>
+            </div>
+
+            <div class="fact-card">
+                <div class="fact-index">03</div>
+                <div class="fact-text-block">
+                    <h3>Почему именно Нео-Токио и Азия?</h3>
+                    <p>
+                        В 1980-х годах экономика Японии росла невероятными темпами, и всему миру казалось, что будущее за японскими технологиями и мегакорпорациями. Именно поэтому в киберпанке так много неоновых вывесок с иероглифами, азиатской кухни и названий корпораций вроде Arasaka или Tyrell.
+                    </p>
+                </div>
+                <div class="fact-deco">SEC_FILE // 04-X</div>
+            </div>
+
+            <div class="fact-card">
+                <div class="fact-index">04</div>
+                <div class="fact-text-block">
+                    <h3>«High tech, low life» — главный девиз</h3>
+                    <p>
+                        Эта культовая фраза переводится как «Высокие технологии, низкий уровень жизни». Она идеально описывает суть любого киберпанк-произведения: технологии не решили проблемы человечества (голод, преступность, неравенство), а лишь усугубили их, став новым инструментом контроля.
+                    </p>
+                </div>
+                <div class="fact-deco">SEC_FILE // 11-F</div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Мой первый проект на Django</p>
+    </footer>
+
+</body>
+</html>
